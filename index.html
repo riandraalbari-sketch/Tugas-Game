@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MemoryPop! 🎮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div class="container">
+
+    <header>
+      <h1 class="title">Puzzle<span>Game!</span></h1>
+      <p class="subtitle">Cocokkan semua pasangan kartu 🎯</p>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">⏱ Waktu</span>
+        <span class="stat-value" id="timer">00:00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">🔄 Langkah</span>
+        <span class="stat-value" id="moves">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">✅ Pasangan</span>
+        <span class="stat-value" id="pairs">0 / 8</span>
+      </div>
+    </div>
+
+    <div class="difficulty-bar">
+      <button class="diff-btn active" data-pairs="6">😊 Easy</button>
+      <button class="diff-btn" data-pairs="8">😤 Normal</button>
+      <button class="diff-btn" data-pairs="10">🔥 Hard</button>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="controls">
+      <button class="btn-restart" id="restartBtn">🔀 Mulai Ulang</button>
+    </div>
+
+  </div>
+
+  <!-- WIN MODAL -->
+  <div class="modal-overlay" id="winModal">
+    <div class="modal">
+      <div class="modal-emoji">🎉</div>
+      <h2>Yeay, Menang!</h2>
+      <p>Kamu berhasil mencocokkan semua kartu!</p>
+      <div class="modal-stats">
+        <div class="mstat">
+          <span class="mstat-label">Waktu</span>
+          <span class="mstat-val" id="finalTime">-</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat-label">Langkah</span>
+          <span class="mstat-val" id="finalMoves">-</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat-label">Bintang</span>
+          <span class="mstat-val" id="finalStars">-</span>
+        </div>
+      </div>
+      <button class="btn-restart modal-btn" id="playAgainBtn">🎮 Main Lagi</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
